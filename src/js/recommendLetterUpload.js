@@ -146,8 +146,9 @@
             if (!response.ok) {
                 throw response;
             }
-            swal({title: `檔案確認`, type:"success", confirmButtonText: '確定', allowOutsideClick: false})
-            .then(()=>{
+            // 上傳成功後的提示訊息 自動接重新整理
+            swal({title:`上傳成功<br/>Upload successful`, type:"success", showConfirmButton: false, allowOutsideClick: false, timer: 1500})
+            .catch(()=>{
                 loading.complete();
                 window.location.reload();
             });
@@ -205,8 +206,8 @@
 			showCancelButton: true,
 			confirmButtonColor: '#5cb85c',
 			cancelButtonColor: '#dc3454',
-			confirmButtonText: '確定',
-			cancelButtonText: '取消',
+			confirmButtonText: '確定 Confirm',
+			cancelButtonText: '取消 Cancel',
 		})
 		.then( async (result)	=>{
 			//console.log(result);
@@ -342,13 +343,14 @@
 
     async function _handleDelImg() {
         swal({
-			title: '確定刪除？',
+			title: `確定刪除？<br/>Delete file？`,
+            html: `Are you sure you want to delete this file？`,
 			type: 'warning',
 			showCancelButton: true,
 			confirmButtonColor: '#5cb85c',
 			cancelButtonColor: '#dc3454',
-			confirmButtonText: '確定',
-			cancelButtonText: '取消',
+			confirmButtonText: '確定刪除　Delete',
+			cancelButtonText: '取消刪除 Cancel',
 		})
 		.then( async (result)	=>{
 			// console.log(result);
